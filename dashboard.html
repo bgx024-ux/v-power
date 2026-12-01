@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>V POWER | Dashboard</title>
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body class="menu-closed">
+
+<div class="sidebar" id="mainMenu" hidden>
+    <h2 class="logo">V <span>POWER</span></h2>
+    <p class="menu-title">MAIN MENU</p>
+
+    <a href="#" class="active">Dashboard</a>
+    <a href="#investment">Investment Plans</a>
+    <a href="#deposit">Deposit</a>
+    <a href="#withdraw">Withdraw</a>
+    <a href="#history">Transaction History</a>
+    <a href="#profile">My Profile</a>
+    <a href="#active investments">Active Investments</a>
+
+
+    <button class="logout" id="logoutButton" type="button">Logout</button>
+</div>
+
+<div class="main">
+
+    <header>
+        <div class="header-start">
+            <button type="button" class="menu-toggle" id="menuToggle" aria-controls="mainMenu" aria-expanded="false">
+                ☰ Main Menu
+            </button>
+            <div>
+            <h1>Dashboard</h1>
+            <p>Welcome to V POWER</p>
+            </div>
+        </div>
+        <div class="user">👤 <span id="headerUserName">Investor</span></div>
+    </header>
+
+    <section class="cards">
+        <div class="card">
+            <p>Total Balance</p>
+            <h2 id="balance">UGX 0 </h2>
+        </div>
+
+        <div class="card">
+            <p>Total Deposits</p>
+            <h2 id="totalDeposits">UGX 0</h2>
+        </div>
+
+        <div class="card">
+            <p>Completed Withdrawals</p>
+            <h2 id="totalWithdrawals">UGX 0</h2>
+        </div>
+
+        <div class="card">
+            <p>Pending Withdrawals</p>
+            <h2 id="pendingWithdrawals">UGX 0</h2>
+        </div>
+    </section>
+
+    <section class="quick-actions">
+        <h2>Quick Actions</h2>
+
+        <div class="action-buttons">
+            <a href="#deposit" class="btn deposit-btn">＋ Deposit</a>
+            <a href="#withdraw" class="btn withdraw-btn">↗ Withdraw</a>
+        </div>
+    </section>
+
+    <section class="panel" id="investment">
+        <h2>Investment Plans</h2>
+        <p class="description">
+            No investment products are currently configured. Depositing funds does not enroll you in an investment or create profit.
+        </p>
+    </section>
+
+    <section class="panel" id="deposit">
+        <h2>Deposit Funds</h2>
+        <p class="description">
+            Pay with MTN or Airtel Mobile Money. The provider confirms whether the payment is completed.
+        </p>
+
+        <form id="depositForm">
+            <label for="depositPaymentMethod">Payment method</label>
+            <select id="depositPaymentMethod" required>
+                <option value="">Select payment method</option>
+                <option value="MTN Mobile Money">MTN Mobile Money</option>
+                <option value="Airtel Money">Airtel Money</option>
+            </select>
+
+            <p id="depositGuidance" class="form-guidance" aria-live="polite">
+                Select a payment method to see its instructions.
+            </p>
+
+            <label for="depositAmount">Amount (UGX)</label>
+            <input type="number" id="depositAmount" placeholder="Minimum UGX 10,000"
+                   min="10000" step="1" inputmode="numeric" required>
+
+            <label for="depositPhone">Your phone number used for the deposit</label>
+            <input type="tel" id="depositPhone" name="depositPhone"
+                   placeholder="e.g. 0705 506 423" autocomplete="tel"
+                   aria-describedby="phoneFormatHelp" required>
+            <small id="phoneFormatHelp" class="form-guidance">Use 10 digits starting with 0, or +256 followed by 9 digits.</small>
+
+            <p id="depositMessage" class="form-message" role="status" aria-live="polite"></p>
+            <button type="submit" id="depositSubmit">Request Mobile Money Payment</button>
+        </form>
+    </section>
+
+    <section class="panel" id="withdraw">
+        <h2>Withdraw Funds</h2>
+        <p class="description">Requests are saved to your account and sent for manual review. No payout is processed automatically.</p>
+
+        <form id="withdrawForm">
+            <label for="withdrawPaymentMethod">Payout method</label>
+            <select id="withdrawPaymentMethod" required>
+                <option value="">Select payment method</option>
+                <option value="MTN Mobile Money">MTN Mobile Money</option>
+                <option value="Airtel Money">Airtel Money</option>
+            </select>
+
+            <label for="withdrawAmount">Amount (UGX)</label>
+            <input type="number" id="withdrawAmount" placeholder="Minimum UGX 5,000"
+                   min="5000" step="1" inputmode="numeric" required>
+
+            <label for="withdrawPhone">Phone number to receive the withdrawal</label>
+            <input type="tel" id="withdrawPhone" name="withdrawPhone"
+                   placeholder="e.g. 0705 506 423" autocomplete="tel"
+                   aria-describedby="withdrawPhoneFormatHelp" required>
+            <small id="withdrawPhoneFormatHelp" class="form-guidance">Use 10 digits starting with 0, or +256 followed by 9 digits.</small>
+
+            <p id="withdrawMessage" class="form-message" role="status" aria-live="polite"></p>
+            <button type="submit">Submit Withdrawal Request</button>
+        </form>
+    </section>
+
+    <section class="panel" id="history">
+        <h2>Recent Transactions</h2>
+        <label class="history-filter" for="historyFilter">
+            Show
+            <select id="historyFilter">
+                <option value="all">All transactions</option>
+                <option value="Deposit">Deposits</option>
+                <option value="Withdrawal">Withdrawals</option>
+            </select>
+        </label>
+        <p id="historyMessage" class="description" role="status" aria-live="polite"></p>
+
+        <div class="table-wrap">
+        <table aria-label="Transaction history">
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Transaction</th>
+                    <th>Payment method</th>
+                    <th>Phone number</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody id="transactionHistory"></tbody>
+        </table>
+        </div>
+    </section>
+
+    <section class="panel" id="profile">
+        <h2>My Profile</h2>
+        <p class="description">Manage your account details. Profile information is stored securely on the server.</p>
+
+        <form id="profileForm" class="profile-form">
+            <div class="profile-fields">
+                <div>
+                    <label for="profileName">Full name</label>
+                    <input type="text" id="profileName" autocomplete="name" required>
+                </div>
+                <div>
+                    <label for="profileEmail">Email / username</label>
+                    <input type="email" id="profileEmail" autocomplete="username" readonly>
+                    <small class="form-guidance">Your email is used to sign in and cannot be changed here.</small>
+                </div>
+                <div>
+                    <label for="profilePhone">Phone number (optional)</label>
+                    <input type="tel" id="profilePhone" autocomplete="tel"
+                           placeholder="e.g. 0705 506 423">
+                    <small class="form-guidance">Use 10 digits starting with 0, or +256 followed by 9 digits.</small>
+                </div>
+            </div>
+            <button type="submit">Save Profile</button>
+            <p id="profileMessage" class="form-message" role="status" aria-live="polite"></p>
+        </form>
+
+        <p>Account information is protected by a secure server-side session.</p>
+    </section>
+
+</div>
+
+<script src="dashboard.js"></script>
+
+</body>
+</html>

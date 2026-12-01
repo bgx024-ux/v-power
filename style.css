@@ -1,0 +1,166 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    background: #050816;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    width: 100%;
+    max-width: 420px;
+    padding: 25px;
+    text-align: center;
+}
+
+.logo {
+    font-size: 45px;
+    font-weight: 900;
+    letter-spacing: 5px;
+    color: #00aaff;
+}
+
+.logo span {
+    color: white;
+}
+
+.subtitle {
+    color: #71839f;
+    font-size: 12px;
+    letter-spacing: 4px;
+    margin: 10px 0 30px;
+}
+
+.form-box {
+    background: #0c1224;
+    border: 1px solid #172c50;
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0 0 35px rgba(0, 140, 255, 0.1);
+}
+
+.tabs {
+    display: flex;
+    background: #060b18;
+    padding: 5px;
+    border-radius: 8px;
+    margin-bottom: 25px;
+}
+
+.tabs button {
+    width: 50%;
+    border: none;
+    background: transparent;
+    color: #71839f;
+    padding: 12px;
+    cursor: pointer;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+.tabs button.active {
+    background: #008cff;
+    color: white;
+}
+
+form h2 {
+    margin-bottom: 8px;
+}
+
+form p {
+    color: #71839f;
+    margin-bottom: 25px;
+}
+
+form input:not([type="checkbox"]) {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 15px;
+    border: 1px solid #1c2d49;
+    border-radius: 7px;
+    background: #060b18;
+    color: white;
+    outline: none;
+}
+
+form input:focus {
+    border-color: #008cff;
+    box-shadow: 0 0 0 3px rgba(0, 140, 255, 0.12);
+}
+
+form label {
+    display: block;
+    margin: 10px 0 6px;
+    color: #9aabc5;
+    text-align: left;
+    font-size: 13px;
+}
+
+.options {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    margin-bottom: 20px;
+    color: #9aabc5;
+}
+
+.options a {
+    color: #00aaff;
+    text-decoration: none;
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 14px;
+    background: #008cff;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.submit-btn:hover {
+    background: #006dcc;
+    box-shadow: 0 0 20px rgba(0, 140, 255, 0.4);
+}
+
+.submit-btn:focus-visible,
+.tabs button:focus-visible {
+    outline: 3px solid rgba(0, 170, 255, 0.45);
+    outline-offset: 3px;
+}
+
+.submit-btn:disabled {
+    background: #42536b;
+    cursor: wait;
+    box-shadow: none;
+}
+
+#loginMessage,
+#signupMessage {
+    min-height: 20px;
+    margin: 4px 0 12px;
+    color: #ff9a9a;
+    text-align: left;
+}
+
+.hidden {
+    display: none;
+}
+
+.footer {
+    margin-top: 25px;
+    font-size: 10px;
+    color: #53647d;
+    letter-spacing: 2px;
+}

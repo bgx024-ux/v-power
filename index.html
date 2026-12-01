@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>V POWER</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <div class="logo">V <span>POWER</span></div>
+        <p class="subtitle">POWER YOUR FUTURE</p>
+
+        <div class="form-box">
+            <div class="tabs" role="tablist" aria-label="Account access">
+                <button id="loginTab" class="active" type="button" role="tab" aria-selected="true" aria-controls="loginForm">LOGIN</button>
+                <button id="signupTab" type="button" role="tab" aria-selected="false" aria-controls="signupForm">SIGN UP</button>
+            </div>
+
+            <!-- Login form -->
+            <form id="loginForm" role="tabpanel" aria-labelledby="loginTab">
+                <h2>Welcome Back</h2>
+                <p>Login to your account</p>
+
+                <label for="loginEmail">Email address</label>
+                <input id="loginEmail" type="email" name="email" placeholder="Email address" autocomplete="username" required>
+                <label for="loginPassword">Password</label>
+                <input id="loginPassword" type="password" name="password" placeholder="Password" autocomplete="current-password" required>
+
+                <p id="loginMessage" role="status" aria-live="polite"></p>
+                <button type="submit" class="submit-btn" id="loginSubmit">LOGIN</button>
+            </form>
+
+            <!-- Signup form -->
+            <form id="signupForm" class="hidden" role="tabpanel" aria-labelledby="signupTab">
+                <h2>Create Account</h2>
+                <p>Join V POWER today</p>
+
+                <label for="signupName">Full name</label>
+                <input id="signupName" type="text" name="name" placeholder="Full name" autocomplete="name" required>
+                <label for="signupEmail">Email address</label>
+                <input id="signupEmail" type="email" name="email" placeholder="Email address" autocomplete="username" required>
+                <label for="signupPassword">Password</label>
+                <input id="signupPassword" type="password" name="password" placeholder="Create password (at least 12 characters)" autocomplete="new-password" minlength="12" maxlength="128" required>
+                <label for="signupConfirmPassword">Confirm password</label>
+                <input id="signupConfirmPassword" type="password" name="confirmPassword" placeholder="Confirm password" autocomplete="new-password" minlength="12" maxlength="128" required>
+
+                <p id="signupMessage" role="status" aria-live="polite"></p>
+                <button type="submit" class="submit-btn">CREATE ACCOUNT</button>
+            </form>
+        </div>
+
+        <p class="footer">© 2026 V POWER. ALL RIGHTS RESERVED.</p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
